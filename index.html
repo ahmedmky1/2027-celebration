@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#18181A">
+  <title>2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <main class="stage" id="stage" data-state="closed">
+    <div class="envelope-wrap" id="envelopeWrap">
+      <button
+        type="button"
+        class="envelope"
+        id="envelopeBtn"
+        aria-label="Open the letter"
+      >
+        <svg class="envelope-svg" viewBox="0 0 360 232" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="359" height="231" rx="2" fill="#ECEAE4" stroke="#E0DDD6" stroke-width="1"/>
+          <polygon points="1,1 180,124 1,231" fill="#F2F0EB"/>
+          <polygon points="359,1 180,124 359,231" fill="#ECEAE3"/>
+          <line x1="1" y1="1" x2="180" y2="124" stroke="#DFDCD5" stroke-width="0.9"/>
+          <line x1="359" y1="1" x2="180" y2="124" stroke="#DFDCD5" stroke-width="0.9"/>
+          <polygon points="1,231 180,108 359,231" fill="#F6F5F1"/>
+          <polyline points="1,231 180,108 359,231" stroke="#DFDCD5" stroke-width="0.9" fill="none"/>
+        </svg>
+
+        <span class="envelope-sheet" aria-hidden="true"></span>
+
+        <span class="envelope-flap" aria-hidden="true">
+          <svg class="flap-svg" viewBox="0 0 360 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="1,1 359,1 180,128" fill="#FAFAF7"/>
+            <polyline points="1,1 180,128 359,1" stroke="#DFDCD5" stroke-width="1" fill="none"/>
+          </svg>
+          <span class="wax-seal">
+            <span class="wax-seal-ring">26</span>
+          </span>
+        </span>
+      </button>
+
+      <p class="prompt-label" id="promptLabel">Tap to open</p>
+    </div>
+
+    <div class="paper-scene" id="paperScene" aria-hidden="true">
+      <div class="paper-card" id="paperCard">
+        <section class="paper-face paper-front" id="paperFront" aria-label="Message">
+          <span class="paper-eyebrow">2026</span>
+          <span class="paper-rule" aria-hidden="true"></span>
+          <h1 class="message-heading">Thank you for being in my 2026</h1>
+          <p class="message-signature">Mekky</p>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </section>
+
+        <section class="paper-face paper-back" id="paperBack" aria-label="Countdown to 2027">
+          <span class="paper-eyebrow">2027</span>
+          <span class="paper-rule" aria-hidden="true"></span>
+
+          <div class="countdown-grid" id="countdownGrid">
+            <div class="countdown-cell">
+              <span class="countdown-value" id="cdDays">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-value" id="cdHours">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-value" id="cdMinutes">00</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-cell">
+              <span class="countdown-value" id="cdSeconds">00</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+
+          <div class="arrived-message" id="arrivedMessage" hidden>
+            <p class="message-heading">Welcome to 2027</p>
+          </div>
+
+          <span class="paper-footer" id="paperFooter">Until the new year</span>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
