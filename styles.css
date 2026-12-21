@@ -51,7 +51,8 @@ body {
   position: relative;
 }
 
-.snow-canvas {
+.snow-canvas,
+.fireworks-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
